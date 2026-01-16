@@ -1,0 +1,30 @@
+SELECT Building
+FROM Departments
+GROUP BY Building
+HAVING SUM(Financing) > 100000;
+
+SELECT g.Name
+FROM Groups g
+WHERE g.Id IN (
+    SELECT GroupId
+    FROM GroupsCurators
+    GROUP BY GroupId
+    HAVING COUNT(CuratorId) > 1
+);
+
+
+SELECT Name
+FROM Subjects
+WHERE Id IN (
+    SELECT SubjectId
+    FROM Lectures
+    GROUP BY SubjectId
+    HAVING COUNT(*) = (
+        SELECT MIN(LectureCount)
+        FROM (
+            SELECT COUNT(*) AS LectureCount
+            FROM Lectures
+            GROUP BY SubjectId
+        ) t
+    )
+);
